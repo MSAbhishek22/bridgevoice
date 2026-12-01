@@ -17,7 +17,7 @@ Three built-in samples (bank KYC letter, hospital discharge note, बिजल�
 
 ## How it works
 
-- **No AI, no API, no server.** The engine is a hand-written dictionary of 100+ complex phrases → simple equivalents (English + Hindi), applied longest-first, plus sentence splitting that respects abbreviations like "Rs.".
+- **No AI, no API, no server.** The engine is a hand-written dictionary of 95 complex phrases → simple equivalents (84 English + 11 Hindi; counted from `PHRASE_MAP` in `engine.js` on 1 Dec 2026 — this line used to say "100+", the counted number is 95), applied longest-first, plus sentence splitting that respects abbreviations like "Rs.".
 - **Extractors are plain regex** — dates in every common format (`15/12/2026`, `3rd January 2027`, `December 5, 2026`), amounts (`₹1,840`, `Rs. 500`, `750 rupees`), Indian mobiles, toll-free 1800 numbers, and helplines (108 counts only when the text calls it a helpline — a room number never becomes a phone number).
 - **Deadlines are detected, not just dates** — a date only becomes a "Kab tak?" card when the sentence carries a deadline signal (*before, by, last date, अंतिम तिथि…*) or a "within X days" window.
 - The engine is a single dependency-free `engine.js` that runs identically in the browser and in Node, which is how it is tested.

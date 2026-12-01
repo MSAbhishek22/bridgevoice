@@ -149,6 +149,71 @@
   </section>
 </main>
 
+<div class="bv-pass">
+<section id="who" class="bv-sec">
+  <p class="step-label">Who this is for</p>
+  <h2>Text-first tools assume a confident reader. A notice doesn't care.</h2>
+  <p>The hardest official language — a KYC warning, a hospital discharge note, a disconnection notice — lands on the people least served by it: elderly readers, people who read slowly or in a second language, anyone with tired eyes and a small phone, expected to act on it alone. A summary tool that answers with <em>more text</em> still asks that reader to do the reading.</p>
+  <p>BridgeVoice is built the other way round. You paste; it does the reading work:</p>
+  <ul>
+    <li><strong>It speaks.</strong> The simplified words are read aloud by the browser's own voice, in the notice's own language — the page picks a Hindi voice for Hindi text, an English one for English.</li>
+    <li><strong>It enlarges.</strong> One toggle makes the words big — made for tired eyes on a small phone, not as an afterthought in a settings menu.</li>
+    <li><strong>It points.</strong> The last date, the amount and the phone number come out as three cards, so nobody has to hunt through a paragraph for the one line that matters.</li>
+    <li><strong>It asks for nothing.</strong> No account, no install, nothing to type but the paste — and the text never leaves the page.</li>
+  </ul>
+</section>
+
+<section id="walk" class="bv-sec">
+  <p class="step-label">One notice, walked</p>
+  <h2>A disconnection warning, start to finish</h2>
+  <p>The page's own बिजली बिल चेतावनी sample — a real electricity-bill warning in official Hindi — run through the shipped build exactly as a visitor would: one chip, no typing.</p>
+  <div class="bv-walk">
+    <figure>
+      <img src="walk/01-notice-as-it-arrives.jpg" alt="The input panel with the Hindi electricity-bill warning pasted in, in its original official wording" loading="lazy">
+      <figcaption><strong>The notice as it arrives.</strong> सूचित किया जाता है, अंतिम तिथि, विफल रहने पर — the official phrases are all still in it, and this is the version that usually gets folded away unread.</figcaption>
+    </figure>
+    <figure>
+      <img src="walk/02-simple-words.jpg" alt="The output panel showing the same notice rewritten in plain Hindi" loading="lazy">
+      <figcaption><strong>The same words, made simple.</strong> Four of its five sentences were rewritten by the word list — "you are being told", "the money to pay", "the last date". The helpline line was already plain, so it passed through untouched: the engine never guesses at a sentence it doesn't know.</figcaption>
+    </figure>
+    <figure>
+      <img src="walk/03-important-bits.jpg" alt="Three action cards: last date 15 December 2026, amount 1,840 rupees, helpline 18001234567" loading="lazy">
+      <figcaption><strong>What has to happen, without the paragraph.</strong> ₹1,840, by 15 December 2026, helpline 18001234567 — pulled out by pattern-matching the text, and labelled for what each one is: Kab tak? Kitna? Kisko call karein?</figcaption>
+    </figure>
+    <figure>
+      <img src="walk/04-big-text.jpg" alt="The output panel with big-text mode on, the simplified Hindi shown at a much larger size" loading="lazy">
+      <figcaption><strong>Big-text mode.</strong> The same simple words at roughly 1.4× the size (1.28rem → 1.85rem in the stylesheet) — the difference between squinting at a phone and reading it.</figcaption>
+    </figure>
+  </div>
+  <p class="bv-note">Walked on the shipped build on 1 Dec 2026, from the page's own sample and its own Simplify button. Read-aloud is not pictured: it needs a browser with a voice installed — see Honest limits.</p>
+</section>
+
+<section id="results" class="bv-sec">
+  <p class="step-label">Results, counted</p>
+  <h2>What the engine actually holds, and what it did</h2>
+  <ul class="bv-results">
+    <li><strong>95 phrases</strong> in the hand-written word list — <strong>84 English, 11 Hindi</strong> — each one a hard phrase and its plain equivalent, applied longest-first. <span class="bv-method">Counted from PHRASE_MAP in the shipped engine.js. (The README used to say "100+" — the counted number is 95, and the README now says so.)</span></li>
+    <li><strong>3 built-in samples run end to end:</strong> 16 sentences in, <strong>13 rewritten</strong> by the list, <strong>3 passed through unchanged</strong> — printed here, not hidden, because passing a sentence through untouched is the engine's stated rule, not a failure it hides. <span class="bv-method">Run with the shipped engine's own simplifySentence over its own splitSentences.</span></li>
+    <li><strong>10 action cards</strong> pulled from those 3 samples (4 + 3 + 3): last dates, amounts and phone numbers, including the hospital note's 108 — which counts as a phone card only because the note itself calls it an emergency helpline. <span class="bv-method">buildActionCards on the three sample texts in app.js.</span></li>
+    <li><strong>~0.8 ms per notice</strong> for a full pass (simplify + cards). <span class="bv-method">Mean of 200 runs of the shipped engine in Node on a sandbox machine — an engine measurement, not a phone benchmark. The point it proves: there is no server round-trip to wait for.</span></li>
+    <li><strong>33/33 engine tests pass</strong> — simplification (English + Hindi), sentence splitting, and the date / amount / phone / deadline extractors. <span class="bv-method">node tests/test.js, run before and after this page pass.</span></li>
+    <li><strong>0 network calls</strong> in the app code. <span class="bv-method">grep of app.js for fetch / XMLHttpRequest / WebSocket: none. The text never leaves the page.</span></li>
+  </ul>
+</section>
+
+<section id="judgepath" class="bv-sec">
+  <p class="step-label">The judge's path</p>
+  <h2>Two minutes, no install, no account</h2>
+  <ol class="bv-path">
+    <li>Open this page. The bank KYC sample is already pasted and simplified on the first screen.</li>
+    <li>Press the <strong>💡 बिजली बिल चेतावनी</strong> chip — the Hindi warning fills in and simplifies itself.</li>
+    <li>Read the three cards under <strong>03 · The important bits</strong>: last date, amount, helpline.</li>
+    <li>Toggle <strong>Big text</strong>, then press <strong>🔊 Suno · Listen</strong> (best in Chrome or Edge, which carry voices).</li>
+    <li>Paste a notice of your own — English or Hindi — and press <strong>Simple bana do · Simplify</strong>.</li>
+  </ol>
+</section>
+</div>
+
 <section class="limits">
   <h2>Honest limits</h2>
   <ul>
@@ -156,6 +221,10 @@
     <li><strong>Never share an OTP, password or PIN</strong> — no real bank or office ever asks for one. If a notice does, treat it as a scam, however simple it sounds.</li>
     <li>This is <strong>not legal or medical advice</strong>. For a decision that matters, confirm with the office, bank or doctor directly — the phone numbers above are a good place to start.</li>
     <li>The word list is written by hand, so a few hard words may remain. The meaning is never changed on purpose: unknown sentences are shown as they are.</li>
+    <li><strong>Read-aloud depends on your browser's voices.</strong> It speaks only if the browser has a Hindi or English voice installed — Chrome and Edge usually do; a browser with no voice may stay silent when you press Listen. The words are still on screen, big.</li>
+    <li><strong>Two languages, and only the words on the list.</strong> The list holds 95 phrases. A hard word that isn't listed stays exactly as it was — the engine would rather leave a word hard than invent a meaning.</li>
+    <li><strong>The cards have caps, on purpose.</strong> At most 3 amounts and 3 phone numbers are shown, and an emergency number like 108 becomes a card only when the notice itself calls it a helpline — a room numbered 108 never does (that case is in the test suite).</li>
+    <li><strong>The moving wave at the top needs the internet once.</strong> Its 3D library loads from a CDN on the first visit. The simplifier itself — the word list, the extractors, the cards — needs no network at all, and works offline after the first load.</li>
   </ul>
 </section>
 
